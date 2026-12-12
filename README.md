@@ -1,5 +1,11 @@
 # K5 · L3 · Track 1 · Day26 · AI Adoption & Change Management
 
+> **Bài nộp của nhóm Con Chim Non · Kiểm chứng nguồn trong báo cáo học tập**
+>
+> - [Dashboard Hành Động v2](report/dashboard-v2.md): phạm vi, quét năm vùng, Khối A/B, AS-IS/TO-BE, lộ trình 30–60–90, luật quyết định.
+> - [Memo quyết định](report/decision-memo.md): **Sửa**, là đề xuất có điều kiện.
+> - [Danh sách thành viên](TEAM.md)
+
 **Bài nhóm · 120 phút · mỗi nhóm nộp đúng một repo chung.** Nhóm trưởng fork repo đề bài và nộp link fork của nhóm. Thành viên không tạo repo nộp riêng. Tệp [TEAM.md](TEAM.md) ở thư mục gốc là bắt buộc và phải có đầy đủ danh sách thành viên.
 
 ## Bài tập
@@ -33,7 +39,7 @@ Sau buổi này, bạn làm được bốn việc:
 | 80–100 | [4 · Hoàn thiện dashboard v2](docs/05-do-luong-va-dashboard.md) | Mỗi can thiệp nối được với chỉ số; chốt ngưỡng và hành động |
 | 100–120 | [5 · Memo, phản biện và nộp](docs/06-memo-va-nop-bai.md) | Memo khớp dashboard, kiểm tra hồ sơ trước khi nộp |
 
-**Phút 40:** nguyên nhân trong [Dashboard CP1 – Kiểm chứng nguồn trong báo cáo học tập](report/dashboard-v2.md) có giải thích được triệu chứng không? **Phút 80:** mỗi chỉ số có dẫn đến một hành động không? **Phút 120:** người chấm có đối chiếu được từ bằng chứng đến quyết định không?
+**Phút 40:** nguyên nhân trong [Dashboard v2 – Kiểm chứng nguồn trong báo cáo học tập](report/dashboard-v2.md) có giải thích được triệu chứng không? **Phút 80:** mỗi chỉ số có dẫn đến một hành động không? **Phút 120:** người chấm có đối chiếu được từ bằng chứng đến quyết định không?
 
 ## Quy tắc giữ xuyên suốt
 

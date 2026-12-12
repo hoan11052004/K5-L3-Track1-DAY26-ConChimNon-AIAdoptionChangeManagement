@@ -1,5 +1,7 @@
 # Dashboard Hành Động v2 · Con Chim Non
 
+> **Trạng thái bản v2 (CP3).** Chẩn đoán dựa trên mẫu đã đo ở CP1: 3 câu hỏi W1 và 5 nhận định W2. Can thiệp là **thiết kế pilot, chưa chạy**, nên chưa có số đo sau can thiệp. **Quyết định hiện tại: Sửa, là đề xuất có điều kiện.** Nhóm giữ Codex ở W1–W2, đo baseline mở rộng rồi chạy luồng TO-BE dưới dạng pilot và chưa mở rộng. Căn cứ nằm ở [Chốt mốc quyết định · v2](#chốt-mốc-quyết-định--v2). Memo tóm tắt ở [decision-memo.md](decision-memo.md).
+
 ## Phạm vi
 
 **Dự án — Kiểm chứng nguồn trong báo cáo học tập.** Thành viên nhóm Con Chim Non dùng **OpenAI Codex có tìm kiếm web** để tìm tài liệu và kiểm tra trích dẫn. Mục tiêu là để người đọc có thể mở đúng nguồn và xác minh từng nhận định. Người viết chịu trách nhiệm về câu đưa vào báo cáo. Nhóm trưởng quyết định giữ hay loại nội dung còn tranh luận.
@@ -153,9 +155,11 @@ Ngày 30/60/90 là mốc triển khai đề xuất trong nhóm, không phải h�
 | 31–60 ngày | Chạy TO-BE trong hai kỳ đo. QA lấy mẫu mỗi kỳ, đóng lỗi, chỉnh mẫu prompt khi lỗi lặp. | Người tìm và người rà luân phiên trong nhóm. Nguyễn Việt Hưng tổng hợp chỉ số. Nguyễn Công Hoàn đóng lỗi, chốt tranh chấp. | M1–M5 của hai kỳ, Nhật ký lỗi. | Kỳ cuối chặng đủ mẫu và đạt mọi target ở Khối B. | Chưa đạt: áp dụng quy tắc Sửa, rà ca lỗi theo A1 hoặc A2, chạy thêm một kỳ. Có lỗi nghiêm trọng: áp dụng quy tắc Dừng cho phần liên quan. |
 | 61–90 ngày | So với baseline. Quyết định có giữ TO-BE cho báo cáo tiếp theo của nhóm không. Chốt người vận hành bảng ghi và QA. Xem xét bước kiểm liên kết có đủ điều kiện Automated không. | Nguyễn Công Hoàn quyết định. Nguyễn Việt Hưng báo cáo số liệu. | M1–M5 của cả ba kỳ TO-BE so với baseline mở rộng. | Đạt mọi target ở hai kỳ liên tiếp, có người vận hành QA. | Chất lượng chưa đạt: giữ pilot ở trạng thái Sửa, không mở rộng. Sau hai lần sửa mẫu prompt mà lỗi W2 vẫn lặp: dừng dùng Codex ở W2, giữ W1. |
 
-## Khối B · Đo lường và quyết định · v1
+## Khối B · Đo lường và quyết định · v2
 
-Bản v1 ở CP2. Baseline CP1 chỉ có 3 câu hỏi và 5 nhận định, quá nhỏ để chốt ngưỡng, nên mỗi chỉ số có thêm **baseline mở rộng** đo trong chặng 0–30 ngày. **Kỳ đo 2 tuần. Mẫu tối thiểu mỗi kỳ: 10 câu hỏi W1 hợp lệ và 15 nhận định W2.** Dưới mức này ghi “Chưa đủ dữ liệu” và không ra quyết định Tiếp tục. Mẫu số bằng 0 cũng ghi “Chưa đủ dữ liệu”, không ghi 0%. Ca *Giới hạn truy cập* được ghi riêng, không tính vào mẫu số. Dashboard không dùng lượt mở Codex làm chỉ số vì lượt dùng không cho biết trích dẫn có đúng hay không.
+Bản v1 viết ở CP2. Bản v2 ở CP3 giữ nguyên định nghĩa, công thức và ngưỡng của M1–M5 để số trước và sau so sánh được. Bản v2 thêm ba phần: bảng nối Khối A với Khối B, lịch kỳ đo, và luật quyết định đã gộp các hành động khi xấu của từng chỉ số. **Chưa có giá trị nào sau can thiệp.** Mọi số dưới đây là baseline mẫu CP1 hoặc ngưỡng đề xuất.
+
+Baseline CP1 chỉ có 3 câu hỏi và 5 nhận định, quá nhỏ để chốt ngưỡng, nên mỗi chỉ số có thêm **baseline mở rộng** đo trong chặng 0–30 ngày. **Kỳ đo 2 tuần. Mẫu tối thiểu mỗi kỳ: 10 câu hỏi W1 hợp lệ và 15 nhận định W2.** Dưới mức này ghi “Chưa đủ dữ liệu” và không ra quyết định Tiếp tục. Mẫu số bằng 0 cũng ghi “Chưa đủ dữ liệu”, không ghi 0%. Ca *Giới hạn truy cập* được ghi riêng, không tính vào mẫu số. Dashboard không dùng lượt mở Codex làm chỉ số vì lượt dùng không cho biết trích dẫn có đúng hay không.
 
 | Mã | Cấp và định nghĩa | Công thức và đơn vị | Baseline | Target và ngưỡng | Dữ liệu đo | Owner và hành động nếu xấu |
 |---|---|---|---|---|---|---|
@@ -165,14 +169,60 @@ Bản v1 ở CP2. Baseline CP1 chỉ có 3 câu hỏi và 5 nhận định, quá
 | M4 | Sản phẩm · W2 · Tỷ lệ nhận định đã duyệt vẫn còn lỗi khi QA (đầu ra đã có người kiểm) | Số nhận định QA phát hiện có chi tiết thiếu căn cứ / số nhận định được QA × 100%. Đếm riêng **lỗi nghiêm trọng**: nguồn không tồn tại, số liệu hoặc đơn vị sai, gán sai tác giả hay nhóm so sánh. | `Chưa đo`. Một lượt QA trên bản báo cáo theo quy trình cũ trong 0–30 ngày, sau đó mỗi kỳ TO-BE. | Chiều tốt: giảm. **Lỗi nghiêm trọng = 0.** Lỗi diễn giải: kỳ QA dưới 20 câu thì không được có ca nào; kỳ QA từ 20 câu thì ≤ 5%. | Nhật ký lỗi và danh sách câu được chọn QA ngẫu nhiên. Mỗi kỳ. | Có lỗi nghiêm trọng: Nguyễn Công Hoàn áp dụng quy tắc Dừng. Lỗi diễn giải vượt ngưỡng: người rà kiểm lại toàn bộ câu đã duyệt trong kỳ, Nguyễn Việt Hưng bổ sung ví dụ vào tiêu chí. |
 | M5 | Workflow · W1 · Thời gian trung vị một ca W1 (chỉ số đối trọng) | Số phút từ lúc ghi câu hỏi vào Phiếu nguồn đến lúc bàn giao; lấy trung vị theo kỳ. Ca *Giới hạn truy cập* tính riêng. | `Chưa đo`. Nguyễn Việt Hưng đo theo quy trình cũ trong 0–30 ngày. | Chiều tốt: không tăng nhiều. **Target: không vượt baseline mở rộng quá 50%.** Vượt mức này thì Sửa. | Phiếu nguồn: giờ bắt đầu, giờ bàn giao. Mỗi kỳ. | Nguyễn Việt Hưng xem bước nào tốn thời gian và rút gọn phiếu, **không bỏ kiểm soát chất lượng**. M5 xấu nhưng M3, M4 đạt thì vẫn chỉ Sửa, không Dừng. |
 
-## Chốt mốc quyết định · v1
+### Nối Khối A với Khối B
 
-Xét theo thứ tự từ trên xuống. Gặp điều kiện nào trước thì áp dụng điều kiện đó. **Khi chỉ số trái chiều, ưu tiên M4 > M3 > M2 > M1 > M5**: chất lượng sau duyệt quan trọng hơn chất lượng đầu ra thô, và cả hai quan trọng hơn tốc độ. Nếu nhanh hơn (M5 tốt) nhưng phải sửa nhiều hơn hoặc lọt lỗi (M2, M4 xấu), quyết định theo M2 và M4.
+Mỗi dòng A có ít nhất một chỉ số cấp workflow hoặc cấp sản phẩm, kèm một chỉ số đối trọng để phát hiện tác dụng phụ. Mã M nào được nhắc ở đây cũng có trong bảng đo phía trên.
+
+| A# | Can thiệp được đo | Chỉ số chính | Chỉ số đối trọng | Nếu chỉ số chính tốt | Nếu chỉ số chính xấu |
+|---|---|---|---|---|---|
+| A1 · W1 chọn nguồn | Phiếu nguồn bốn trường, truy tiếp tối đa hai lượt, mẫu prompt W1 | **M3** (workflow): điểm kiểm ở bước chọn nguồn có được làm thật không. **M1** (workflow): kết quả đầu của Codex có trực tiếp trả lời câu hỏi thường hơn không. | **M5**: thời gian một ca W1 không tăng quá 50% so với baseline mở rộng | Nguồn *nhắc lại* không lọt sang W2, người viết không phải tra lại nguồn. Đây là dấu hiệu triệu chứng giảm ở W1. | M3 dưới target: kiểm soát chưa được làm, trả ca về W1 (quy tắc 3). M1 hai kỳ liên tiếp không giảm: thu hẹp vai trò Codex ở W1 (quy tắc 2). |
+| A2 · W2 duyệt câu | Tách chi tiết, đoạn trích nguyên văn cạnh từng chi tiết, QA lấy mẫu | **M2** (sản phẩm): đầu ra AI thô có đủ căn cứ ngay ở bản nháp không. **M4** (sản phẩm): đầu ra đã có người kiểm còn lọt lỗi không. | **M5** không áp dụng cho W2. Đối trọng của W2 là đọc M2 cạnh M4: M2 tốt nhưng M4 xấu nghĩa là người rà đang duyệt quá dễ. | Câu có trích dẫn không còn phải sửa sau duyệt. Đây là dấu hiệu triệu chứng giảm ở W2. | M4 có lỗi nghiêm trọng: Dừng (quy tắc 1). M2 dưới baseline mở rộng hai kỳ liên tiếp: chuyển bước tách chi tiết về thủ công (quy tắc 2). |
+
+**Giới hạn khi đọc M1.** Phiếu nguồn không làm kết quả đầu của Codex tốt hơn. Phiếu chỉ chặn nguồn *nhắc lại* trước khi bàn giao, và tác dụng đó đo bằng M3. M1 chỉ giảm khi mẫu prompt W1 có tác dụng. Vì vậy M1 xấu nhưng M3 đạt nghĩa là luồng vẫn an toàn nhưng tốn công truy tiếp, nên chỉ cần Sửa mẫu prompt chứ không cần Dừng.
+
+### Lịch kỳ đo
+
+Ngày tính từ lúc nhóm bắt đầu triển khai, không phải ngày làm lab. Mỗi kỳ dài 2 tuần. Trước khi xem số, ghi số ca, ngày bắt đầu và ngày kết thúc của kỳ vào bảng tính chung. Quy tắc đếm ca và loại trừ giữ đúng như mục *Triệu chứng và đơn vị quan sát*.
+
+| Kỳ | Ngày | Luồng chạy | Đo gì | Xét quyết định |
+|---|---|---|---|---|
+| B1 | 1–14 | AS-IS | M1, M2, M5 trên ca mới | Không xét. Baseline chưa đủ mẫu thì chạy tiếp B2. |
+| B2 | 15–28 | AS-IS | Gộp với B1 thành **baseline mở rộng** (tối thiểu 10 câu hỏi, 15 nhận định). Một lượt QA theo quy trình cũ cho M4. Kiểm đồng thuận trên 10 nhận định. | **Mốc 30:** bật TO-BE nếu qua điều kiện của chặng 0–30 trong lộ trình. |
+| K1 | 31–44 | TO-BE | M1–M5, Nhật ký lỗi | Quy tắc 1–3 cuối kỳ. Không xét Tiếp tục. |
+| K2 | 45–58 | TO-BE | M1–M5, Nhật ký lỗi | **Mốc 60:** qua chặng nếu K2 đủ mẫu và đạt mọi target. |
+| K3 | 61–74 | TO-BE | M1–M5, Nhật ký lỗi | Quy tắc 4 nếu K2 và K3 đều đạt. |
+| Tổng hợp | 75–90 | TO-BE tiếp tục | So K1–K3 với baseline mở rộng | **Mốc 90:** quy tắc 5. |
+
+## Chốt mốc quyết định · v2
+
+Xét theo thứ tự từ trên xuống. Gặp điều kiện nào trước thì áp dụng điều kiện đó. **Khi chỉ số trái chiều, ưu tiên M4 > M3 > M2 > M1 > M5**: chất lượng sau duyệt quan trọng hơn chất lượng đầu ra thô, và cả hai quan trọng hơn tốc độ. Nếu nhanh hơn (M5 tốt) nhưng phải sửa nhiều hơn hoặc lọt lỗi (M2, M4 xấu), quyết định theo M2 và M4. Lượt mở Codex không được dùng để bù cho một chỉ số chất lượng chưa đạt.
+
+So với v1, bản v2 sửa ba điểm:
+
+1. **Tách "tạm tắt" khỏi "Dừng một phần".** Ở phần *Kiểm soát ở ba thời điểm*, khi một loại lỗi lặp từ 2 lần trong kỳ, bước Codex đó bị **tạm tắt** ngay. Đây là hành động trong nhánh Sửa. Bước đó chỉ bị **Dừng một phần** khi lỗi vẫn lặp sau hai lần sửa mẫu prompt.
+2. **Gộp hành động khi xấu của M1 và M2 vào quy tắc 2**, để mỗi hành động trong Khối B đều có một quy tắc kích hoạt.
+3. **Điều kiện bật lại sau khi Dừng** được viết lại. Khi một bước Codex đã tắt thì không đo được lỗi của bước đó, nên phải chạy một kỳ thử lại với QA toàn bộ.
 
 | Thứ tự ưu tiên | Điều kiện kích hoạt | Thời điểm xét | Hành động | Người thực hiện | Kiểm tra lại |
 |---|---|---|---|---|---|
-| 1 · Dừng | Có lỗi nghiêm trọng ở M4, hoặc phát hiện trích dẫn bịa trong bản đã duyệt | Ngay khi phát hiện | Gỡ phần liên quan khỏi báo cáo, rà thủ công toàn bộ nguồn của phần đó, tắt bước Codex liên quan. | Nguyễn Công Hoàn | Trước khi phát hành lại. Chỉ bật lại khi một kỳ đủ mẫu không có lỗi nghiêm trọng. |
-| 2 · Dừng một phần | Một loại lỗi lặp từ 2 lần trong kỳ, sau hai lần sửa mẫu prompt cho bước đó | Cuối kỳ | Dừng dùng Codex ở bước đó, quay về cách làm thủ công. Bước còn lại vẫn chạy TO-BE. | Nguyễn Công Hoàn, Nguyễn Việt Hưng | Mốc 90 ngày |
-| 3 · Sửa | Chưa đủ mẫu; hoặc bất kỳ chỉ số nào M1, M2, M3, M5 chưa đạt target; hoặc lỗi diễn giải ở M4 vượt ngưỡng | Cuối mỗi kỳ 2 tuần | Rà ca lỗi theo A1 (W1) hoặc A2 (W2), sửa phiếu hoặc mẫu prompt, đo lại một kỳ. | Người tìm và người rà; Nguyễn Việt Hưng tổng hợp | Cuối kỳ kế tiếp |
-| 4 · Tiếp tục pilot | Đủ mẫu, M1–M5 đều đạt target và không có sự cố buộc Dừng | Hai kỳ liên tiếp | Tiếp tục dùng luồng TO-BE trong nhóm. | Nguyễn Công Hoàn | Mốc 90 ngày |
+| 1 · Dừng | Có lỗi nghiêm trọng ở M4, hoặc phát hiện trích dẫn bịa trong bản đã duyệt | Ngay khi phát hiện, không chờ cuối kỳ | Gỡ phần liên quan khỏi báo cáo, rà thủ công toàn bộ nguồn của phần đó, tắt bước Codex liên quan. Các bước không liên quan vẫn chạy. | Nguyễn Công Hoàn | Trước khi phát hành lại. Chỉ bật lại khi đã ghi nguyên nhân vào Nhật ký lỗi, đã sửa mẫu prompt hoặc phiếu, và một kỳ thử lại đủ mẫu có **QA 100% nhận định** không có lỗi nghiêm trọng. |
+| 2 · Dừng một phần hoặc thu hẹp | (a) Một loại lỗi vẫn lặp từ 2 lần trong kỳ sau hai lần sửa mẫu prompt cho bước đó. (b) M2 dưới baseline mở rộng hai kỳ liên tiếp. (c) M1 không giảm so với baseline mở rộng trong hai kỳ liên tiếp. | Cuối kỳ | (a) Dừng dùng Codex ở bước đó, quay về cách làm thủ công. Bước còn lại vẫn chạy TO-BE. (b) Người rà tự tách chi tiết, Codex chỉ gợi ý đoạn trích. (c) Codex chỉ lập danh sách nguồn ứng viên, người tìm tự chọn nguồn. | Nguyễn Công Hoàn quyết định, Nguyễn Việt Hưng sửa luồng và bảng ghi | Mốc 90 ngày. Muốn dùng lại Codex ở bước đó phải bắt đầu lại từ baseline của bước đó. |
+| 3 · Sửa | Chưa đủ mẫu; hoặc bất kỳ chỉ số nào trong M1, M2, M3, M5 chưa đạt target; hoặc lỗi diễn giải ở M4 vượt ngưỡng; hoặc một bước đang bị tạm tắt | Cuối mỗi kỳ 2 tuần | Rà ca lỗi theo A1 (W1) hoặc A2 (W2), sửa phiếu hoặc mẫu prompt, đo lại một kỳ. Chưa đủ mẫu thì kéo dài kỳ, không kết luận. | Người tìm và người rà; Nguyễn Việt Hưng tổng hợp | Cuối kỳ kế tiếp |
+| 4 · Tiếp tục pilot | Đủ mẫu, M1–M5 đều đạt target và không có sự cố buộc Dừng | Hai kỳ liên tiếp (sớm nhất là K2 và K3) | Tiếp tục dùng luồng TO-BE trong nhóm. | Nguyễn Công Hoàn | Mốc 90 ngày |
 | 5 · Mở rộng | Tiếp tục pilot đạt ở mốc 90 ngày và đã có người vận hành QA | Mốc 90 ngày | Áp dụng TO-BE cho báo cáo tiếp theo của nhóm. Tiếp tục pilot khác với mở rộng: chưa đạt mốc này thì không mở rộng. | Nguyễn Công Hoàn | Kỳ đầu tiên của báo cáo mới |
+
+**Áp luật cho hai trường hợp trái chiều.**
+
+- **M5 tốt, M2 xấu.** Một ca nhanh hơn nhưng bản nháp phải sửa nhiều hơn. Áp quy tắc 3 theo A2 và không coi tốc độ là lý do để Tiếp tục.
+- **M1 đạt, M3 dưới target.** Kết quả đầu tốt hơn nhưng phiếu không kiểm được. Áp quy tắc 3 theo A1, vì M3 đứng trên M1 trong thứ tự ưu tiên.
+
+### Áp luật vào thời điểm hiện tại
+
+| Điều kiện | Giá trị hiện có | Quy tắc áp dụng |
+|---|---|---|
+| Lỗi nghiêm trọng ở M4 | Chưa đo. CP1 chưa chạy QA. | Chưa kích hoạt quy tắc 1. |
+| Đủ mẫu mỗi kỳ (10 câu hỏi, 15 nhận định) | Mẫu CP1 chỉ có 3 câu hỏi và 5 nhận định. | **Quy tắc 3 · Sửa:** chưa đủ dữ liệu, không kết luận Tiếp tục. |
+| M1, M2 so với target | Mẫu CP1: M1 1/3 ≈ 33,3% (target ≤ 20%), M2 4/5 = 80% (target ≥ 90%). Mẫu quá nhỏ để coi là kết quả đo. | Cùng chiều với quyết định Sửa. Không dùng để khẳng định thất bại. |
+| M3, M4, M5 | `Chưa đo` | Đo trong B1–B2 theo lộ trình. |
+
+**Kết luận hiện tại: Sửa, là đề xuất có điều kiện, không phải kết quả pilot.** Nhóm chuyển W1–W2 sang luồng TO-BE theo lịch kỳ đo. Quyết định đổi sang Dừng ngay khi có lỗi nghiêm trọng ở M4. Quyết định chỉ chuyển sang Tiếp tục pilot khi K2 và K3 đều đạt mọi target.
