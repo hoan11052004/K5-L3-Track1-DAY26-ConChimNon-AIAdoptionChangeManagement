@@ -191,11 +191,13 @@ Ngày tính từ lúc nhóm bắt đầu triển khai, không phải ngày làm 
 | K1 | 31–44 | TO-BE | M1–M5, Nhật ký lỗi | Quy tắc 1–3 cuối kỳ. Không xét Tiếp tục. |
 | K2 | 45–58 | TO-BE | M1–M5, Nhật ký lỗi | **Mốc 60:** qua chặng nếu K2 đủ mẫu và đạt mọi target. |
 | K3 | 61–74 | TO-BE | M1–M5, Nhật ký lỗi | Quy tắc 4 nếu K2 và K3 đều đạt. |
-| Tổng hợp | 75–90 | TO-BE tiếp tục | So K1–K3 với baseline mở rộng | **Mốc 90:** quy tắc 5. |
+| Tổng hợp | 75–90 | TO-BE tiếp tục | So M1, M2, M4, M5 với baseline mở rộng. Đối chiếu M3 với ngưỡng 95% từ K1. | **Mốc 90** · Xác nhận quy tắc 4 trước khi xét quy tắc 5. |
 
 ## Chốt mốc quyết định · v2
 
-Xét theo thứ tự từ trên xuống. Gặp điều kiện nào trước thì áp dụng điều kiện đó. **Khi chỉ số trái chiều, ưu tiên M4 > M3 > M2 > M1 > M5**: chất lượng sau duyệt quan trọng hơn chất lượng đầu ra thô, và cả hai quan trọng hơn tốc độ. Nếu nhanh hơn (M5 tốt) nhưng phải sửa nhiều hơn hoặc lọt lỗi (M2, M4 xấu), quyết định theo M2 và M4. Lượt mở Codex không được dùng để bù cho một chỉ số chất lượng chưa đạt.
+Xét quy tắc 1–3 theo thứ tự và áp dụng quy tắc đầu tiên có điều kiện kích hoạt. Nếu cả ba đều không kích hoạt, xét quy tắc 4 khi có kết quả K2 và K3. **Tại ngày 90, nếu vẫn đủ điều kiện Tiếp tục pilot theo quy tắc 4, xét tiếp quy tắc 5.** Nếu chưa có người vận hành QA, nhóm tiếp tục pilot trong phạm vi hiện tại.
+
+**Khi chỉ số trái chiều, ưu tiên M4 > M3 > M2 > M1 > M5.** Nếu thời gian xử lý giảm nhưng bản nháp phải sửa nhiều hơn hoặc còn lỗi sau duyệt, nhóm quyết định theo M2 và M4.
 
 So với v1, bản v2 sửa ba điểm:
 
@@ -209,7 +211,7 @@ So với v1, bản v2 sửa ba điểm:
 | 2 · Dừng một phần hoặc thu hẹp | (a) Một loại lỗi vẫn lặp từ 2 lần trong kỳ sau hai lần sửa mẫu prompt cho bước đó. (b) M2 dưới baseline mở rộng hai kỳ liên tiếp. (c) M1 không giảm so với baseline mở rộng trong hai kỳ liên tiếp. | Cuối kỳ | (a) Dừng dùng Codex ở bước đó, quay về cách làm thủ công. Bước còn lại vẫn chạy TO-BE. (b) Người rà tự tách chi tiết, Codex chỉ gợi ý đoạn trích. (c) Codex chỉ lập danh sách nguồn ứng viên, người tìm tự chọn nguồn. | Nguyễn Công Hoàn quyết định, Nguyễn Việt Hưng sửa luồng và bảng ghi | Mốc 90 ngày. Muốn dùng lại Codex ở bước đó phải bắt đầu lại từ baseline của bước đó. |
 | 3 · Sửa | Chưa đủ mẫu; hoặc bất kỳ chỉ số nào trong M1, M2, M3, M5 chưa đạt target; hoặc lỗi diễn giải ở M4 vượt ngưỡng; hoặc một bước đang bị tạm tắt | Cuối mỗi kỳ 2 tuần | Rà ca lỗi theo A1 (W1) hoặc A2 (W2), sửa phiếu hoặc mẫu prompt, đo lại một kỳ. Chưa đủ mẫu thì kéo dài kỳ, không kết luận. | Người tìm và người rà; Nguyễn Việt Hưng tổng hợp | Cuối kỳ kế tiếp |
 | 4 · Tiếp tục pilot | Đủ mẫu, M1–M5 đều đạt target và không có sự cố buộc Dừng | Hai kỳ liên tiếp (sớm nhất là K2 và K3) | Tiếp tục dùng luồng TO-BE trong nhóm. | Nguyễn Công Hoàn | Mốc 90 ngày |
-| 5 · Mở rộng | Tiếp tục pilot đạt ở mốc 90 ngày và đã có người vận hành QA | Mốc 90 ngày | Áp dụng TO-BE cho báo cáo tiếp theo của nhóm. Tiếp tục pilot khác với mở rộng: chưa đạt mốc này thì không mở rộng. | Nguyễn Công Hoàn | Kỳ đầu tiên của báo cáo mới |
+| 5 · Mở rộng | Vẫn đạt quy tắc 4 và đã có người vận hành QA | Ngày 90, sau khi xét quy tắc 4 | Áp dụng TO-BE cho báo cáo tiếp theo của nhóm. | Nguyễn Công Hoàn | Kỳ đầu tiên của báo cáo mới |
 
 **Áp luật cho hai trường hợp trái chiều.**
 
@@ -223,6 +225,8 @@ So với v1, bản v2 sửa ba điểm:
 | Lỗi nghiêm trọng ở M4 | Chưa đo. CP1 chưa chạy QA. | Chưa kích hoạt quy tắc 1. |
 | Đủ mẫu mỗi kỳ (10 câu hỏi, 15 nhận định) | Mẫu CP1 chỉ có 3 câu hỏi và 5 nhận định. | **Quy tắc 3 · Sửa:** chưa đủ dữ liệu, không kết luận Tiếp tục. |
 | M1, M2 so với target | Mẫu CP1: M1 1/3 ≈ 33,3% (target ≤ 20%), M2 4/5 = 80% (target ≥ 90%). Mẫu quá nhỏ để coi là kết quả đo. | Cùng chiều với quyết định Sửa. Không dùng để khẳng định thất bại. |
-| M3, M4, M5 | `Chưa đo` | Đo trong B1–B2 theo lộ trình. |
+| M3 · Bàn giao đạt điều kiện | `Chưa đo` | Bắt đầu từ K1 (ngày 31–44), khi áp dụng Phiếu nguồn. Kiểm tra mỗi kỳ TO-BE. |
+| M4 · Lỗi sau duyệt | `Chưa đo` | Thực hiện một lượt QA trong B2 để lập baseline, sau đó QA mỗi kỳ TO-BE. |
+| M5 · Thời gian trung vị một ca W1 | `Chưa đo` | Ghi thời gian trong B1 và B2 để lập baseline, sau đó so sánh từng kỳ TO-BE. |
 
 **Kết luận hiện tại: Sửa, là đề xuất có điều kiện, không phải kết quả pilot.** Nhóm chuyển W1–W2 sang luồng TO-BE theo lịch kỳ đo. Quyết định đổi sang Dừng ngay khi có lỗi nghiêm trọng ở M4. Quyết định chỉ chuyển sang Tiếp tục pilot khi K2 và K3 đều đạt mọi target.

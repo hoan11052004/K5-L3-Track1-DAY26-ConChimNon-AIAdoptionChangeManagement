@@ -37,7 +37,7 @@ Khi AI sai hoặc không đủ căn cứ, ca có đường lui:
 
 | Chỉ số | Hiện có | Ngưỡng | Đọc thế nào |
 |---|---|---|---|
-| M4 · lỗi sau duyệt (sản phẩm) | `Chưa đo` | Lỗi nghiêm trọng = 0 | Có một lỗi nghiêm trọng là **Dừng** ngay. Đây là điều kiện ưu tiên cao nhất. |
+| M4 · lỗi sau duyệt (sản phẩm) | `Chưa đo` | 0 lỗi nghiêm trọng. Với lỗi diễn giải, mẫu QA dưới 20 câu phải có 0 câu lỗi. Từ 20 câu trở lên, tỷ lệ câu lỗi ≤ 5%. | Có lỗi nghiêm trọng thì **Dừng** ngay bước liên quan. Nếu chỉ vượt ngưỡng lỗi diễn giải, **Sửa** và rà lại toàn bộ câu đã duyệt trong kỳ. |
 | M3 · bàn giao đạt điều kiện (workflow) | `Chưa đo` | ≥ 95% | Cho biết điểm kiểm ở W1 có được làm thật không. |
 | M2 · đầu ra AI thô đủ căn cứ (sản phẩm) | 4/5 = 80% (mẫu CP1) | ≥ 90% | Cùng chiều với Sửa, nhưng mẫu chưa đủ để kết luận. |
 | M1 · ca phải truy thêm nguồn (workflow) | 1/3 ≈ 33,3% (mẫu CP1) | ≤ 20% | Cùng chiều với Sửa, nhưng mẫu chưa đủ để kết luận. |
@@ -50,7 +50,7 @@ Khi AI sai hoặc không đủ căn cứ, ca có đường lui:
 - **Dừng:** có lỗi nghiêm trọng ở M4, hoặc phát hiện trích dẫn bịa.
 - **Dừng một phần:** một loại lỗi vẫn lặp sau hai lần sửa mẫu prompt.
 - **Tiếp tục pilot:** M1–M5 đạt target ở cả K2 và K3, tức hai kỳ 2 tuần liên tiếp.
-- **Mở rộng:** chỉ xét ở mốc 90 ngày, khi đã có người vận hành QA.
+- **Mở rộng** vào ngày 90 nếu nhóm vẫn đủ điều kiện Tiếp tục pilot theo quy tắc 4 và đã có người vận hành QA theo quy tắc 5. Nếu đạt quy tắc 4 nhưng chưa có người vận hành QA, nhóm tiếp tục pilot trong phạm vi hiện tại.
 
 ## 5 · Việc tiếp theo
 
@@ -68,4 +68,4 @@ Khi AI sai hoặc không đủ căn cứ, ca có đường lui:
 - **Chẩn đoán (CP1):** nhóm dùng Codex để tìm nguồn và đối chiếu nhận định. Kết quả được kiểm bằng cách mở đúng đoạn gốc, như ghi ở E1–E4.
 - **CP3:** nhóm dùng Claude Code để rà dashboard với rubric, tìm chỗ thiếu nhất quán và soạn nháp phần v2 cùng memo này. Các điểm đã chỉnh gồm: tách "tạm tắt" khỏi "Dừng một phần", gộp hành động khi xấu của M1 và M2 vào luật quyết định, và viết lại điều kiện bật lại sau khi Dừng.
 - **Kiểm lại:** nhóm đối chiếu từng mã M#, ngưỡng và mẫu số trong memo với Khối B và lộ trình của dashboard.
-- **Không có số nào do AI tạo ra.** Các số trong memo đều lấy từ E1–E2. Phần còn lại ghi `Chưa đo`.
+- **Nguồn số liệu.** E1 và E2 cung cấp kết quả quan sát ban đầu của M1 và M2. Nhóm đề xuất cỡ mẫu tối thiểu, ngưỡng quyết định, thời hạn xử lý và lịch triển khai. Các chỉ số chưa có kết quả thực tế được ghi `Chưa đo`.
