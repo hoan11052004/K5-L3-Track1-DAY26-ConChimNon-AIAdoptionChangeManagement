@@ -33,7 +33,7 @@ Sau buổi này, bạn làm được bốn việc:
 | 80–100 | [4 · Hoàn thiện dashboard v2](docs/05-do-luong-va-dashboard.md) | Mỗi can thiệp nối được với chỉ số; chốt ngưỡng và hành động |
 | 100–120 | [5 · Memo, phản biện và nộp](docs/06-memo-va-nop-bai.md) | Memo khớp dashboard, kiểm tra hồ sơ trước khi nộp |
 
-**Phút 40:** nguyên nhân có giải thích được triệu chứng không? **Phút 80:** mỗi chỉ số có dẫn đến một hành động không? **Phút 120:** người chấm có đối chiếu được từ bằng chứng đến quyết định không?
+**Phút 40:** nguyên nhân trong [Dashboard CP1 – Kiểm chứng nguồn trong báo cáo học tập](report/dashboard-v2.md) có giải thích được triệu chứng không? **Phút 80:** mỗi chỉ số có dẫn đến một hành động không? **Phút 120:** người chấm có đối chiếu được từ bằng chứng đến quyết định không?
 
 ## Quy tắc giữ xuyên suốt
 
